@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1226" />
+  <title>Hey, I made something for you 😊</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <main class="deck" id="deck">
+
+    <!-- SLIDE 1 -->
+    <section class="slide active">
+      <div class="emoji">👋</div>
+      <h1 class="title">Hey you!</h1>
+      <p class="sub">I made a little something for you.<br />Takes just a minute… trust me, it's worth it. 😊</p>
+      <button class="btn primary" onclick="goNext()">Start →</button>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide">
+      <h2 class="title">Quick question…</h2>
+      <p class="sub">Do you think some things in life<br />just <span class="hl">happen for a reason</span>?</p>
+      <div class="row">
+        <button class="btn primary" onclick="goNext()">Yes, of course</button>
+        <button class="btn ghost" onclick="showToast('Okay okay… but keep reading 👀');">Hmm, maybe</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+      <h2 class="title">Some moments I never forgot…</h2>
+      <div class="cards">
+        <div class="card"><div class="card-emoji">💬</div><h3>Our first real talk</h3><p>Hours felt like minutes. Still do.</p></div>
+        <div class="card"><div class="card-emoji">😂</div><h3>Every time your fun</h3><p>Honestly? My favourite moment in the world.</p></div>
+      </div>
+      <button class="btn primary" onclick="goNext()">Keep going →</button>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide">
+      <h2 class="title">You noticed something?</h2>
+      <p class="sub tw" id="typewriter"></p>
+      <button class="btn primary hidden" id="slide4Btn" onclick="goNext()">…okay, I'm listening 👀</button>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-romantic="true">
+      <div class="big-heart">❤️</div>
+      <h2 class="title">All this time… it was <span class="hl">you</span>.</h2>
+      <p class="sub">Every good day of mine somehow has you in it.<br />And I can't keep this to myself anymore.</p>
+      <button class="btn primary" onclick="goNext()">There's one thing I have to ask…</button>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide" data-romantic="true">
+      <h2 class="title big">Will you be mine,<br />forever? 💍</h2>
+      <div class="row question" id="questionRow">
+        <button class="btn yes" id="yesBtn">YES ❤️</button>
+        <button class="btn no" id="noBtn">No</button>
+      </div>
+      <p class="hint" id="noHint">Psst… the "No" button is a bit shy.</p>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide">
+      <h1 class="title script">You just made me<br />the happiest person alive!</h1>
+      <p class="sub">Thank you for saying yes. 🥹❤️<br />— with all my love</p>
+      <div class="final-heart">💞</div>
+    </section>
+
+  </main>
+
+  <button class="nav prev" id="prevBtn" onclick="goPrev()" aria-label="Previous">←</button>
+  <button class="nav next" id="nextBtn" onclick="goNext()" aria-label="Next">→</button>
+  <div class="dots" id="dots"></div>
+  <div class="counter" id="counter">1 / 7</div>
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

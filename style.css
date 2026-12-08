@@ -1,0 +1,558 @@
+/* ============ PROPOSAL PRESENTATION - style.css (mobile fixed) ============ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0f1226;
+    --bg2: #1c1030;
+    --text: #f4f1ff;
+    --muted: #b8b3d9;
+    --accent: #ff5d8f;
+    --accent2: #ffd166;
+    --card: rgba(255, 255, 255, 0.06);
+    --glass: rgba(255, 255, 255, 0.08);
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
+    overflow: hidden;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body.romantic-mode {
+    background: linear-gradient(135deg, #2b0f2e 0%, #3d1030 50%, #4a0f25 100%);
+}
+
+/* ---------- slides ---------- */
+.deck {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 20px calc(84px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+    transition: opacity .7s ease, transform .7s ease;
+    pointer-events: none;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+.emoji {
+    font-size: clamp(44px, 12vw, 64px);
+    margin-bottom: 12px;
+    animation: wave 2.2s ease infinite;
+}
+
+@keyframes wave {
+
+    0%,
+    100% {
+        transform: rotate(0)
+    }
+
+    10% {
+        transform: rotate(18deg)
+    }
+
+    20% {
+        transform: rotate(-12deg)
+    }
+
+    30% {
+        transform: rotate(14deg)
+    }
+
+    40% {
+        transform: rotate(0)
+    }
+}
+
+.title {
+    font-size: clamp(24px, 6.5vw, 46px);
+    font-weight: 600;
+    margin-bottom: 14px;
+    letter-spacing: .5px;
+    line-height: 1.25;
+}
+
+.title.big {
+    font-size: clamp(26px, 7.5vw, 56px);
+    text-shadow: 0 0 30px rgba(255, 93, 143, .55);
+}
+
+.script {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(30px, 8vw, 60px);
+    color: var(--accent2);
+    line-height: 1.2;
+}
+
+.sub {
+    font-size: clamp(14px, 3.8vw, 19px);
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 24px;
+    max-width: 640px;
+}
+
+.sub.tw {
+    min-height: 5.5em;
+    word-break: break-word;
+}
+
+.hl {
+    color: var(--accent2);
+    font-weight: 600;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: clamp(12px, 3.4vw, 14px);
+    margin-top: 20px;
+    opacity: .8;
+}
+
+.big-heart {
+    font-size: clamp(56px, 18vw, 90px);
+    margin-bottom: 10px;
+    animation: beat 1.4s ease infinite;
+}
+
+.final-heart {
+    font-size: clamp(48px, 15vw, 72px);
+    margin-top: 20px;
+    animation: beat 1.4s ease infinite;
+}
+
+@keyframes beat {
+
+    0%,
+    100% {
+        transform: scale(1)
+    }
+
+    12% {
+        transform: scale(1.18)
+    }
+
+    24% {
+        transform: scale(1)
+    }
+
+    36% {
+        transform: scale(1.12)
+    }
+
+    48% {
+        transform: scale(1)
+    }
+}
+
+/* ---------- buttons ---------- */
+.row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.row.question {
+    align-items: center;
+}
+
+.btn {
+    font-family: inherit;
+    font-size: clamp(15px, 4vw, 17px);
+    font-weight: 500;
+    padding: 13px 30px;
+    border-radius: 999px;
+    cursor: pointer;
+    border: none;
+    min-height: 48px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s;
+}
+
+.btn.primary {
+    background: linear-gradient(135deg, var(--accent), #ff8fb1);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(255, 93, 143, .35);
+}
+
+.btn.primary:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 14px 34px rgba(255, 93, 143, .5);
+}
+
+.btn.primary:active {
+    transform: scale(.96);
+}
+
+.btn.ghost {
+    background: var(--glass);
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, .2);
+}
+
+.btn.ghost:hover {
+    transform: translateY(-3px);
+}
+
+.btn.yes {
+    font-size: clamp(18px, 5vw, 22px);
+    font-weight: 600;
+    padding: 16px 46px;
+    background: linear-gradient(135deg, #ff2d6f, #ff5d8f);
+    color: #fff;
+    animation: glow 1.6s ease infinite;
+}
+
+@keyframes glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 18px rgba(255, 45, 111, .55)
+    }
+
+    50% {
+        box-shadow: 0 0 42px rgba(255, 45, 111, .95)
+    }
+}
+
+.btn.no {
+    background: var(--glass);
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, .25);
+    position: relative;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ---------- cards ---------- */
+.cards {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 24px;
+    max-width: 900px;
+    width: 100%;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 18px;
+    padding: 22px 18px;
+    flex: 0 1 240px;
+    min-width: 150px;
+    backdrop-filter: blur(10px);
+    transition: transform .3s ease, box-shadow .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .35);
+}
+
+.card-emoji {
+    font-size: clamp(30px, 8vw, 40px);
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    font-size: clamp(15px, 4vw, 17px);
+    margin-bottom: 8px;
+    color: var(--accent2);
+}
+
+.card p {
+    font-size: clamp(13px, 3.4vw, 14px);
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* ---------- navigation ---------- */
+.nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--glass);
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, .15);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    backdrop-filter: blur(8px);
+    transition: background .2s;
+    z-index: 20;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.nav:hover {
+    background: rgba(255, 255, 255, .18);
+}
+
+.nav.prev {
+    left: max(18px, env(safe-area-inset-left, 18px));
+}
+
+.nav.next {
+    right: max(18px, env(safe-area-inset-right, 18px));
+}
+
+.dots {
+    position: fixed;
+    bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 20;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .25);
+    cursor: pointer;
+    transition: all .3s;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.dot.active {
+    background: var(--accent);
+    transform: scale(1.35);
+    box-shadow: 0 0 10px rgba(255, 93, 143, .8);
+}
+
+.counter {
+    position: fixed;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    z-index: 20;
+}
+
+/* ---------- toast ---------- */
+.toast {
+    position: fixed;
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--glass);
+    border: 1px solid rgba(255, 255, 255, .2);
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: clamp(13px, 3.6vw, 14px);
+    color: var(--text);
+    opacity: 0;
+    transition: all .4s ease;
+    pointer-events: none;
+    z-index: 30;
+    backdrop-filter: blur(10px);
+    max-width: 86vw;
+    text-align: center;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- floating hearts & confetti ---------- */
+.bg-hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.fheart {
+    position: absolute;
+    bottom: -40px;
+    font-size: 20px;
+    animation: floatUp linear forwards;
+    opacity: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0
+    }
+
+    10% {
+        opacity: .5
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0
+    }
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    font-size: 22px;
+    z-index: 15;
+    animation: fall linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ---------- typewriter cursor ---------- */
+.cursor {
+    border-right: 2px solid var(--accent2);
+    animation: blink .8s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+/* ============ MOBILE ============ */
+@media (max-width: 600px) {
+    .slide {
+        padding: 20px 16px calc(88px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* arrows hidden on phones - swipe instead */
+    .nav {
+        display: none;
+    }
+
+    /* cards: single column, no cut-off */
+    .cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        max-height: none;
+    }
+
+    .card {
+        width: min(92vw, 340px);
+        flex: none;
+        padding: 16px 18px;
+    }
+
+    .btn {
+        padding: 14px 28px;
+        width: auto;
+    }
+
+    .row {
+        gap: 12px;
+    }
+
+    .row.question {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .big-heart {
+        margin-bottom: 6px;
+    }
+
+    .sub {
+        margin-bottom: 20px;
+    }
+}
+
+/* very small phones (iPhone SE etc.) */
+@media (max-width: 360px) {
+    .title {
+        font-size: clamp(20px, 7vw, 26px);
+    }
+
+    .sub {
+        font-size: 13px;
+    }
+
+    .btn.yes {
+        padding: 14px 34px;
+    }
+}
+
+/* landscape phones: tighter vertical spacing */
+@media (max-height: 480px) and (orientation: landscape) {
+    .emoji {
+        display: none;
+    }
+
+    .big-heart,
+    .final-heart {
+        font-size: 44px;
+        margin: 4px 0;
+    }
+
+    .sub {
+        margin-bottom: 12px;
+    }
+
+    .cards {
+        flex-direction: row;
+        overflow-y: auto;
+    }
+
+    .card {
+        width: 150px;
+        padding: 12px;
+    }
+}
